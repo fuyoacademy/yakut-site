@@ -1,0 +1,87 @@
+<!doctype html><html lang="en" dir="ltr"><head><script src="a0.js"></script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Manar Food Industries | Concept by Yakut Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120907;--bg2:#1c0f0b;--card:#26150f;--cream:#fbf0dc;--mut:#cdb89c;--gold:#f4b73a;--red:#d8321f;--line:rgba(251,240,220,.14)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font:400 17px/1.6 Manrope,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+html[lang=ar] body{font-family:Cairo,Tahoma,system-ui,sans-serif}
+html[lang=ar] .en,html[lang=en] .ar{display:none}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:Cairo,Tahoma,sans-serif;line-height:1.25;letter-spacing:0}
+.tag{background:#000;color:var(--mut);font-size:12px;text-align:center;padding:7px 10px}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:rgba(18,9,7,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--cream);text-decoration:none}
+.brand b{font:800 20px Fraunces,Georgia,serif;letter-spacing:.02em}.brand small{display:block;font-size:11px;color:var(--mut);letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.dot{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd66b,var(--gold) 55%,#b97b0c);display:grid;place-items:center;color:#2a0a0a;font:800 20px Fraunces,serif}
+nav{display:flex;align-items:center;gap:28px}nav a{color:var(--cream);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}nav a:hover{opacity:1;color:var(--gold)}
+.lang{background:transparent;color:var(--cream);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:700 13px inherit;cursor:pointer}.lang:hover{border-color:var(--gold);color:var(--gold)}
+.hero{position:relative;height:clamp(560px,86vh,780px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero .sl{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.4s;animation:none}
+.hero .sl.on{opacity:1}.hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 14s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,9,7,.94) 0%,rgba(18,9,7,.72) 42%,rgba(18,9,7,.18) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 28%)}
+html[dir=rtl] .hero:after{background:linear-gradient(270deg,rgba(18,9,7,.94) 0%,rgba(18,9,7,.72) 42%,rgba(18,9,7,.18) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 28%)}
+.hero .in{padding:80px 5vw;max-width:760px}
+.eyebrow{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:18px}
+html[lang=ar] .eyebrow{letter-spacing:0;font-size:15px}
+.hero h1{font-size:clamp(46px,7.4vw,104px);margin-bottom:22px}.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{font-size:19px;color:var(--mut);max-width:520px;margin-bottom:34px}
+.btn{display:inline-block;background:var(--gold);color:#241005;font-weight:800;padding:16px 34px;border-radius:99px;text-decoration:none;letter-spacing:.04em;transition:.2s;border:0;cursor:pointer;font-size:15px;font-family:inherit}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(244,183,58,.28)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line);margin-inline-start:12px}.btn.ghost:hover{border-color:var(--gold);box-shadow:none}
+.dots{position:absolute;bottom:30px;inset-inline-start:5vw;display:flex;gap:8px}.dots i{width:34px;height:3px;background:var(--line);border-radius:2px}.dots i.on{background:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--bg2)}
+.stats div{padding:34px 5vw;border-inline-end:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;white-space:nowrap;font:800 34px Fraunces,Georgia,serif;color:var(--gold)}html[lang=ar] .stats b{font-family:Cairo}.stats span{color:var(--mut);font-size:14px}
+section{padding:110px 5vw}
+.kick{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:14px}html[lang=ar] .kick{letter-spacing:0;font-size:15px}
+h2{font-size:clamp(34px,4.6vw,62px);margin-bottom:18px;max-width:900px}
+.lead{color:var(--mut);max-width:620px;margin-bottom:60px}
+.feat{display:grid;grid-template-columns:1.05fr 1fr;gap:0;border-radius:28px;overflow:hidden;background:var(--card);border:1px solid var(--line);margin-bottom:28px}
+.feat:nth-of-type(even){grid-template-columns:1fr 1.05fr}.feat:nth-of-type(even) .ph{order:2}
+.ph{position:relative;min-height:420px;overflow:hidden}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.feat:hover .ph img{transform:scale(1.06)}
+.tx{padding:56px 52px;display:flex;flex-direction:column;justify-content:center}
+.tx .bn{font:800 14px Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}html[lang=ar] .tx .bn{letter-spacing:0;font-size:16px}
+.tx h3{font-size:clamp(30px,3.4vw,46px);margin-bottom:14px}.tx p{color:var(--mut);margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--cream)}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.m{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;border:1px solid var(--line)}.m img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.m:hover img{transform:scale(1.08)}
+.m:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,9,7,.88),transparent 55%)}.m>span{position:absolute;z-index:2;bottom:16px;inset-inline-start:18px;inset-inline-end:12px;font-weight:800;font-size:15px;line-height:1.25}
+.promise{background:linear-gradient(135deg,#2a120c,#120907);display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.promise blockquote{font:600 clamp(26px,3vw,40px)/1.25 Fraunces,Georgia,serif;color:var(--cream)}html[lang=ar] .promise blockquote{font-family:Cairo;line-height:1.5}
+.cert{display:grid;gap:16px}.cert div{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 26px}.cert i{font-style:normal;flex:none;width:48px;height:48px;border-radius:50%;background:rgba(244,183,58,.14);color:var(--gold);display:grid;place-items:center;font-weight:800}
+.cert b{display:block}.cert small{color:var(--mut)}
+.logos{background:#fff;border-radius:22px;padding:26px;margin-top:20px}.logos img{display:block;width:100%;max-width:520px;margin:auto}
+.cta{text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(244,183,58,.18),transparent 60%),var(--bg2)}
+.cta h2{margin-inline:auto}.cta .lead{margin-inline:auto;margin-bottom:34px}
+.form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:640px;margin:auto}
+.form input{flex:1 1 220px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:15px 22px;color:var(--cream);font:inherit}
+footer{padding:30px 5vw;font-size:12px;color:var(--mut);text-align:center;border-top:1px solid var(--line)}
+@media(max-width:860px){nav a{display:none}.stats{grid-template-columns:1fr 1fr}.stats div{padding:22px 5vw;border-bottom:1px solid var(--line)}
+section{padding:70px 5vw}.feat,.feat:nth-of-type(even){grid-template-columns:1fr}.feat:nth-of-type(even) .ph{order:0}.ph{min-height:280px}.tx{padding:30px 24px}
+.mosaic{grid-template-columns:1fr 1fr}.promise{grid-template-columns:1fr;gap:34px}.hero{height:clamp(560px,78vh,680px)}.hero .in{padding:60px 6vw 90px}.btn.ghost{margin:12px 0 0}.brand small{display:none}}
+</style></head><body>
+<div class="tag">Concept by Yakut Media, not the official site · تصور من ياقوت ميديا</div>
+<header><a class="brand" href="#"><span class="dot">M</span><span><b><span class="en">Manar Food</span><span class="ar">المنار للصناعات الغذائية</span></b><small class="en">Industries LLC · Oman</small></span></a>
+<nav><a href="#brands"><span class="en">Brands</span><span class="ar">العلامات</span></a><a href="#range"><span class="en">Range</span><span class="ar">المنتجات</span></a><a href="#quality"><span class="en">Quality</span><span class="ar">الجودة</span></a><a href="#trade"><span class="en">Trade</span><span class="ar">التوزيع</span></a>
+<button class="lang" onclick="var h=document.documentElement,a=h.lang=='en';h.lang=a?'ar':'en';h.dir=a?'rtl':'ltr'">EN / عربي</button></nav></header>
+<div class="hero"><div class="sl on"><img src="@@IMG0@@" alt=""></div><div class="sl"><img src="@@IMG1@@" alt=""></div>
+<div class="in"><div class="eyebrow"><span class="en">Made in Rusayl, Oman</span><span class="ar">صُنع في الرسيل، سلطنة عُمان</span></div>
+<h1><span class="en">Every bite, <em>crisp</em> and proud.</span><span class="ar">كل قضمة، <em>مقرمشة</em> وبفخر.</span></h1>
+<p><span class="en">Healthy, nourishing snacks from Oman's own kitchen. Four loved brands, one promise of crispy goodness.</span><span class="ar">وجبات خفيفة صحية ومغذية من مطبخ عُماني. أربع علامات محبوبة ووعد واحد بالطعم المقرمش.</span></p>
+<a class="btn" href="#range"><span class="en">Explore the range</span><span class="ar">اكتشف المنتجات</span></a><a class="btn ghost" href="#trade"><span class="en">Become a distributor</span><span class="ar">كن موزعاً</span></a></div>
+<div class="dots"><i class="on"></i><i></i></div></div>
+<div class="stats"><div><b>ISO 22000</b><span><span class="en">Food safety certified</span><span class="ar">سلامة الغذاء معتمدة</span></span></div><div><b>4</b><span><span class="en">Household snack brands</span><span class="ar">علامات وجبات خفيفة</span></span></div><div><b>10+</b><span><span class="en">Products in the range</span><span class="ar">منتجاً في التشكيلة</span></span></div><div><b>Rusayl</b><span><span class="en">Industrial Estate, Oman</span><span class="ar">المنطقة الصناعية، عُمان</span></span></div></div>
+<section id="brands"><div class="kick"><span class="en">Our brands</span><span class="ar">علاماتنا</span></div><h2><span class="en">Four names families reach for</span><span class="ar">أربع علامات تفضلها العائلات</span></h2><p class="lead"><span class="en">Each brand has its own bag, flavour and crowd, all made under one roof with the same care.</span><span class="ar">لكل علامة عبوتها ونكهتها وجمهورها، وكلها تُصنع تحت سقف واحد بنفس العناية.</span></p>
+<div class="feat"><div class="ph"><img src="@@IMG2@@" alt=""></div><div class="tx"><div class="bn">Crispy · هشّة</div><h3><span class="en">Ridged potato chips</span><span class="ar">شيبس البطاطس المموّج</span></h3><p><span class="en">Thick ridges, bold seasoning. The everyday chip with a Mexican chilli and hot sauce kick.</span><span class="ar">تموّجات سميكة ونكهات جريئة. الشيبس اليومي بنكهة الفلفل المكسيكي والصلصة الحارة.</span></p><div class="chips"><span>Mexican chilli</span><span>Hot sauce</span><span>Natural</span></div></div></div>
+<div class="feat"><div class="ph"><img src="@@IMG3@@" alt=""></div><div class="tx"><div class="bn">Zaaky · زاكي</div><h3><span class="en">Corn curls and potato sticks</span><span class="ar">كورن كيرلز وأصابع البطاطس</span></h3><p><span class="en">Light, golden and made for sharing. Curls, sticks and crisp stix for every lunchbox.</span><span class="ar">خفيفة وذهبية ومناسبة للمشاركة. كيرلز وأصابع وكرسب ستيكس لكل وجبة مدرسية.</span></p><div class="chips"><span>Corn curls</span><span>Potato sticks</span><span>Crisp stix</span></div></div></div>
+<div class="feat"><div class="ph"><img src="@@IMG4@@" alt=""></div><div class="tx"><div class="bn">Minoman · مينو عمان</div><h3><span class="en">Puffed corn snacks</span><span class="ar">وجبات الذرة المنفوخة</span></h3><p><span class="en">Airy puffs in classic and chilli. A light bite that disappears fast.</span><span class="ar">منفوخات خفيفة بالنكهة الكلاسيكية والحارة. قضمة خفيفة تنتهي بسرعة.</span></p><div class="chips"><span>Classic</span><span>Chilli</span></div></div></div>
+<div class="feat"><div class="ph"><img src="@@IMG5@@" alt=""></div><div class="tx"><div class="bn">Kamel · كامل</div><h3><span class="en">Salad flavoured chips</span><span class="ar">شيبس بنكهة السلطة</span></h3><p><span class="en">Fresh garden flavour in a crunchy chip. The lighter pick on the shelf.</span><span class="ar">نكهة الحديقة الطازجة في رقاقة مقرمشة. الخيار الأخف على الرف.</span></p><div class="chips"><span>Salad</span></div></div></div></section>
+<section id="range" style="background:var(--bg2)"><div class="kick"><span class="en">The full range</span><span class="ar">التشكيلة الكاملة</span></div><h2><span class="en">Pick your crunch</span><span class="ar">اختر مقرمشاتك</span></h2>
+<div class="mosaic"><div class="m"><img src="@@IMG6@@" alt=""><span><span class="en">Cheese balls</span><span class="ar">كرات الجبن</span></span></div><div class="m"><img src="@@IMG7@@" alt=""><span><span class="en">Natural chips</span><span class="ar">شيبس طبيعي</span></span></div><div class="m"><img src="@@IMG8@@" alt=""><span><span class="en">Pellets</span><span class="ar">بيليتس</span></span></div><div class="m"><img src="@@IMG9@@" alt=""><span>Crisp Stix</span></div><div class="m"><img src="@@IMG10@@" alt=""><span><span class="en">Potato sticks</span><span class="ar">أصابع البطاطس</span></span></div><div class="m"><img src="@@IMG11@@" alt=""><span><span class="en">Salted sticks</span><span class="ar">أصابع مملحة</span></span></div><div class="m"><img src="@@IMG1@@" alt=""><span><span class="en">New: Corn wheels</span><span class="ar">جديد: حلقات الذرة</span></span></div><div class="m"><img src="@@IMG0@@" alt=""><span><span class="en">Crispy chips</span><span class="ar">شيبس هشّة</span></span></div></div></section>
+<section id="quality" class="promise"><div><div class="kick"><span class="en">Our promise</span><span class="ar">وعدنا</span></div><blockquote><span class="en">"To lead the market in crispy goodness, with dedication in every pack."</span><span class="ar">«أن نكون روّاد سوق الطعم المقرمش، بإخلاص في كل عبوة.»</span></blockquote></div>
+<div class="cert"><div><i>✓</i><span><b>ISO 22000</b><small><span class="en">Food safety management certified</span><span class="ar">نظام إدارة سلامة الغذاء</span></small></span></div><div><i>⌂</i><span><b><span class="en">Rusayl Industrial Estate</span><span class="ar">المنطقة الصناعية بالرسيل</span></b><small><span class="en">Muscat, Sultanate of Oman</span><span class="ar">مسقط، سلطنة عُمان</span></small></span></div><div class="logos"><img src="@@IMG12@@" alt="Manar Food Industries brands"></div></div></section>
+<section id="trade" class="cta"><div class="kick"><span class="en">Trade</span><span class="ar">للتجار</span></div><h2><span class="en">Stock Manar snacks in your shop</span><span class="ar">وفّر منتجات المنار في متجرك</span></h2><p class="lead"><span class="en">Leave your details and our sales team will send the price list.</span><span class="ar">اترك بياناتك وسيرسل لك فريق المبيعات قائمة الأسعار.</span></p>
+<div class="form"><input placeholder="Business name · اسم الشركة"><input placeholder="Email or phone · البريد أو الهاتف"><button class="btn"><span class="en">Request price list</span><span class="ar">اطلب قائمة الأسعار</span></button></div></section>
+<footer>Concept by Yakut Media · yakutmedia.com · Photos and logo from the company's current website, for concept review only. Not an official site.</footer>
+<script>(function(){function f(s){return s.replace(/@@IMG(\d+)@@/g,function(_,i){return IMG[i]})}document.querySelectorAll("img").forEach(function(e){var v=e.getAttribute("src");if(v&&v.indexOf("@@IMG")>-1)e.setAttribute("src",f(v))})})()</script><script>var s=document.querySelectorAll('.hero .sl'),d=document.querySelectorAll('.dots i'),k=0;setInterval(function(){s[k].classList.remove('on');d[k].classList.remove('on');k=(k+1)%s.length;s[k].classList.add('on');d[k].classList.add('on');var im=s[k].querySelector('img');im.style.animation='none';im.offsetHeight;im.style.animation=''},6500)</script>
+</body></html>
