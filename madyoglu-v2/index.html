@@ -73,6 +73,7 @@ footer .tel{color:var(--g);font-weight:600;text-decoration:none;unicode-bidi:iso
 .f{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .f input,.f textarea{min-height:42px;border:1px solid var(--bd);border-radius:6px;padding:8px 12px;font:inherit;font-size:14px;background:#fff;color:var(--tx)}
 .f textarea{resize:vertical}
+.tot2{padding:12px 0;font-size:14px}.tot2 div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.tot2 .pt{font-weight:600;font-size:15px}.tot2 .un{color:var(--mut)}.wsb{background:none;border:1px solid var(--bd);border-radius:6px;height:34px;width:100%;margin-top:8px;font-size:12px;color:var(--g);font-weight:500}.f label{font-size:12px;color:var(--mut);margin-top:4px}.f select{min-height:42px;border:1px solid var(--bd);border-radius:6px;padding:8px 12px;font:inherit;font-size:14px;background:#fff;color:var(--tx)}.minn{font-size:12px;color:var(--mut);padding:4px 0}.ver{display:block;font-size:11px;color:var(--mut);margin-top:6px}
 .send{width:100%;height:46px;background:var(--g);color:#fff;border:0;border-radius:6px;font-weight:600;font-size:15px}
 .note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.7}
 #inst{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;background:var(--g);color:#fff;display:none;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;font-size:13px;z-index:35}
@@ -105,6 +106,22 @@ footer .tel{color:var(--g);font-weight:600;text-decoration:none;unicode-bidi:iso
 </footer>
 <a class="wa" id="wafab" target="_blank" rel="noopener"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
 
+<div class="sheet" id="wsheet" onclick="if(event.target===this)closeW()">
+ <div class="panel">
+  <h3><span data-i="w_t"></span><button class="x" onclick="closeW()">✕</button></h3>
+  <div class="f" id="wform">
+   <label data-i="w_item"></label><select id="wi" onchange="wFill()"></select>
+   <label data-i="w_wt"></label><select id="ws" onchange="wMin()"></select>
+   <div class="minn" id="wmin"></div>
+   <label data-i="w_qty"></label><input id="wq" type="number" min="1" step="1" value="1" inputmode="numeric">
+   <label data-i="w_city"></label><input id="wc">
+   <input id="wn" data-ph="nm">
+   <input id="wp" data-ph="ph" inputmode="tel">
+  </div>
+  <button class="send" onclick="sendW()" data-i="w_send"></button>
+  <p class="note" data-i="w_note"></p>
+ </div>
+</div>
 <div class="sheet" id="sheet" onclick="if(event.target===this)closeCart()">
  <div class="panel">
   <h3><span data-i="cart"></span><button class="x" onclick="closeCart()">✕</button></h3>
@@ -123,6 +140,7 @@ footer .tel{color:var(--g);font-weight:600;text-decoration:none;unicode-bidi:iso
 
 <script>
 /* ===== إعدادات سهلة التعديل ===== */
+const VER="2.1.0";
 const STORE_AR="ماضي أوغلو للمواد الغذائية";
 const WHATSAPP="905519955645";
 /* sizes: الحجم: السعر بالليرة، null = السعر عند الطلب */
@@ -142,6 +160,7 @@ const PRODUCTS=[
  {id:"guava",cat:"العصائر",img:"p-guava.jpg",name:"عصير جوافة لانوفا",sizes:{"عبوة":null}},
  {id:"cocktail",cat:"العصائر",img:"p-cocktail.jpg",name:"عصير كوكتيل فواكه لانوفا",sizes:{"عبوة":null}}
 ];
+/* min: optional per-size minimum wholesale quantity in cartons, e.g. min:{"3 كجم":10}. Not set until the owner approves. */
 /* ================================== */
 const $=s=>document.querySelector(s);
 let cat="الكل", cart=JSON.parse(localStorage.getItem("mady2_cart")||"[]");
@@ -152,6 +171,9 @@ const L={
 ar:{tag:"ماضي أوغلو للمواد الغذائية",h1:"أصالة في كل تمرة،<br>وحلاوة تكمل اللّمّة",hp:"تمور المدينة والقصيم، سمنة، ملوخية السلطان وعصائر طبيعية",cta:"اطلب الآن عبر واتساب",t1:"<b>توصيل مجاني</b> لجميع أنحاء تركيا",t2:"<b>الدفع عند الباب</b> أو تحويل بنكي",t3:"<b>جودة عالية</b>منتجات موثوقة",offer:"<b>عروض خاصة</b><p>على التمور ومنتجاتنا المميزة</p>",wtel:"واتساب وهاتف:",foot:"الدفع عند الاستلام أو بتحويل بنكي، يتم تأكيده معك على واتساب. لا دفع على الموقع.",cart:"سلة الطلب",send:"إرسال الطلب عبر واتساب",note:"توصيل مجاني لجميع أنحاء تركيا. الدفع عند الاستلام أو بتحويل بنكي، يؤكَّد معك على واتساب. لا دفع على الموقع.",search:"ابحث عن منتج",nm:"الاسم",ph:"رقم الجوال (اختياري)",ad:"المدينة / الحي",nt:"ملاحظات (اختياري)",all:"جميع المنتجات",items:"منتج",none:"لا توجد نتائج",add:"＋ سلة",ask:"السعر عند الطلب",empty:"السلة فاضية",total:"المجموع",plus:" + أصناف بسعر عند الطلب",hi:"السلام عليكم، أريد الاستفسار عن منتجاتكم",hi2:"السلام عليكم، أريد طلب منتجات من ماضي أوغلو",o_new:"طلب جديد من المتجر",o_tot:"المجموع",o_plus:" + أصناف تحتاج تأكيد السعر",o_nm:"الاسم",o_ph:"الجوال",o_ad:"العنوان",o_nt:"ملاحظات"},
 en:{tag:"Mady Oğlu Food Products",h1:"Authenticity in every date,<br>and sweetness that completes the gathering",hp:"Madinah and Qassim dates, ghee, Sultan molokhia and natural juices",cta:"Order now on WhatsApp",t1:"<b>Free delivery</b>across Turkey",t2:"<b>Pay at the door</b>or by bank transfer",t3:"<b>High quality</b>trusted products",offer:"<b>Special offers</b><p>On dates and our featured products</p>",wtel:"WhatsApp and phone:",foot:"Pay on delivery or by bank transfer, confirmed with you on WhatsApp. No payment on the website.",cart:"Your order",send:"Send order via WhatsApp",note:"Free delivery across Turkey. Pay on delivery or by bank transfer, confirmed with you on WhatsApp. No payment on the website.",search:"Search products",nm:"Name",ph:"Phone number (optional)",ad:"City / District",nt:"Notes (optional)",all:"All products",items:"products",none:"No results",add:"+ Add",ask:"Price on request",empty:"Your cart is empty",total:"Total",plus:" + items priced on request",hi:"Hello, I would like to ask about your products",hi2:"Hello, I would like to order products from Mady Oğlu",o_new:"New order from the store",o_tot:"Total",o_plus:" + items to confirm price",o_nm:"Name",o_ph:"Phone",o_ad:"Address",o_nt:"Notes"},
 tr:{tag:"Mady Oğlu Gıda Ürünleri",h1:"Her hurmada lezzet,<br>sofranıza tatlı bir tamamlayıcı",hp:"Medine ve Kasım hurmaları, sade yağ, Sultan molohiya ve doğal meyve suları",cta:"WhatsApp ile hemen sipariş ver",t1:"<b>Ücretsiz teslimat</b>Türkiye'nin her yerine",t2:"<b>Kapıda ödeme</b>veya banka havalesi",t3:"<b>Yüksek kalite</b>güvenilir ürünler",offer:"<b>Özel fırsatlar</b><p>Hurmalarda ve öne çıkan ürünlerimizde</p>",wtel:"WhatsApp ve telefon:",foot:"Kapıda ödeme veya banka havalesi, WhatsApp'ta sizinle teyit edilir. Sitede ödeme alınmaz.",cart:"Sipariş sepeti",send:"Siparişi WhatsApp ile gönder",note:"Türkiye'nin her yerine ücretsiz teslimat. Kapıda ödeme veya banka havalesi, WhatsApp'ta sizinle teyit edilir. Sitede ödeme alınmaz.",search:"Ürün ara",nm:"Ad soyad",ph:"Telefon (isteğe bağlı)",ad:"Şehir / Mahalle",nt:"Notlar (isteğe bağlı)",all:"Tüm ürünler",items:"ürün",none:"Sonuç yok",add:"+ Sepet",ask:"Fiyat için sorunuz",empty:"Sepetiniz boş",total:"Toplam",plus:" + fiyatı sorulacak ürünler",hi:"Merhaba, ürünleriniz hakkında bilgi almak istiyorum",hi2:"Merhaba, Mady Oğlu'ndan ürün sipariş etmek istiyorum",o_new:"Mağazadan yeni sipariş",o_tot:"Toplam",o_plus:" + fiyatı teyit edilecek ürünler",o_nm:"Ad",o_ph:"Telefon",o_ad:"Adres",o_nt:"Notlar"}};
+Object.assign(L.ar,{w_btn:"اطلب سعر الجملة",w_t:"طلب سعر الجملة",w_item:"الصنف",w_wt:"وزن الكرتونة",w_qty:"الكمية (عدد الكراتين)",w_city:"المدينة",w_send:"أرسل طلب السعر عبر واتساب",w_note:"هذا طلب سعر فقط. لا يُرسل شيء تلقائياً: تفتح رسالة واتساب جاهزة وتضغط أنت إرسال.",w_min:"الحد الأدنى للجملة:",w_cart:"كرتونة",w_hdr:"طلب سعر جملة",w_i:"الصنف",w_w:"وزن الكرتونة",w_q:"الكمية",w_c:"المدينة",t_priced:"إجمالي الأصناف المسعّرة",t_unp:"أصناف تحتاج تسعير",t_none:"لا توجد أصناف مسعّرة",o_priced:"أصناف مسعّرة",o_unp:"أصناف تحتاج تسعير (بدون سعر معلن)",o_ptot:"إجمالي الأصناف المسعّرة فقط"});
+Object.assign(L.en,{w_btn:"Request wholesale price",w_t:"Wholesale price request",w_item:"Product",w_wt:"Carton weight",w_qty:"Quantity (cartons)",w_city:"City",w_send:"Send the price request on WhatsApp",w_note:"This is a price request only. Nothing is sent automatically: a ready WhatsApp message opens and you press send.",w_min:"Wholesale minimum:",w_cart:"carton(s)",w_hdr:"Wholesale price request",w_i:"Product",w_w:"Carton weight",w_q:"Quantity",w_c:"City",t_priced:"Total of priced items",t_unp:"Items that need pricing",t_none:"No priced items",o_priced:"Priced items",o_unp:"Items that need pricing (no listed price)",o_ptot:"Total of priced items only"});
+Object.assign(L.tr,{w_btn:"Toptan fiyat iste",w_t:"Toptan fiyat talebi",w_item:"Ürün",w_wt:"Koli ağırlığı",w_qty:"Miktar (koli sayısı)",w_city:"Şehir",w_send:"Fiyat talebini WhatsApp ile gönder",w_note:"Bu yalnızca bir fiyat talebidir. Otomatik gönderim yoktur: hazır bir WhatsApp mesajı açılır, gönder tuşuna siz basın.",w_min:"Toptan asgari miktar:",w_cart:"koli",w_hdr:"Toptan fiyat talebi",w_i:"Ürün",w_w:"Koli ağırlığı",w_q:"Miktar",w_c:"Şehir",t_priced:"Fiyatlı ürünlerin toplamı",t_unp:"Fiyatı sorulacak ürünler",t_none:"Fiyatlı ürün yok",o_priced:"Fiyatlı ürünler",o_unp:"Fiyatı teyit edilecek ürünler (liste fiyatı yok)",o_ptot:"Yalnızca fiyatlı ürünlerin toplamı"});
 const CN={"التمور":{en:"Dates",tr:"Hurma"},"ملوخية السلطان":{en:"Sultan Molokhia",tr:"Sultan Molohiya"},"السمن":{en:"Ghee",tr:"Sade Yağ"},"العصائر":{en:"Juices",tr:"Meyve Suları"}};
 const PN={sukkari:{en:"Sukkari Muftal Dates",tr:"Sukkari Muftal Hurma"},safawi:{en:"Premium Safawi Dates",tr:"Premium Safavi Hurma"},ajwa:{en:"Premium Ajwa Dates",tr:"Premium Acve Hurması"},sagai:{en:"Sagai Rutab Dates",tr:"Sagai Rutab Hurma"},khudri:{en:"Khudri Dates",tr:"Hudri Hurma"},medjool:{en:"Madinah Medjool Dates",tr:"Medine Medjool Hurma"},mabroom:{en:"Mabroom Dates",tr:"Mebrum Hurma"},molo:{en:"Sultan Dried Molokhia",tr:"Sultan Kuru Molohiya"},ghee:{en:"Habiba Vegetable Ghee",tr:"Habiba Bitkisel Sade Yağ"},mango:{en:"Lanova Mango Juice",tr:"Lanova Mango Suyu"},guava:{en:"Lanova Guava Juice",tr:"Lanova Guava Suyu"},cocktail:{en:"Lanova Fruit Cocktail Juice",tr:"Lanova Meyve Kokteyli Suyu"}};
 const SZ={"3 كجم":{en:"3 kg",tr:"3 kg"},"حسب المتاح":{en:"As available",tr:"Mevcut duruma göre"},"عبوة":{en:"Bottle",tr:"Şişe"}};
@@ -166,7 +188,7 @@ function applyL(){
  document.querySelectorAll("[data-i]").forEach(e=>e.innerHTML=tt(e.dataset.i));
  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=tt(e.dataset.ph));
  [...$("#lg").children].forEach((b,i)=>b.classList.toggle("on",["ar","en","tr"][i]===lang));
- $("#fn").textContent=tt("tag");
+ $("#fn").textContent=tt("tag");if(!$("#ver")){const v=document.createElement("small");v.id="ver";v.className="ver";v.textContent="v"+VER;$("#fn").parentNode.appendChild(v)}
  $("#wafab").href=wa(tt("hi"));$("#cta").href=wa(tt("hi2"));
  cats();render();drawCart();
 }
@@ -181,25 +203,37 @@ function render(){
 function card(p){const keys=Object.keys(p.sizes);
  return `<div class="card"><img src="${IM[p.img]}" alt="${pn(p)}"><div class="info"><b>${pn(p)}</b>
  ${keys.length>1?`<select id="s-${p.id}" onchange="pr('${p.id}')">${keys.map(k=>`<option value="${k}">${sn(k)}</option>`).join("")}</select>`:`<small>${sn(keys[0])}</small><select id="s-${p.id}" style="display:none"><option value="${keys[0]}">${keys[0]}</option></select>`}
- <div class="row"><div id="p-${p.id}"></div><button class="add" onclick="add('${p.id}',this)">${tt("add")}</button></div></div></div>`}
+ <div class="row"><div id="p-${p.id}"></div><button class="add" onclick="add('${p.id}',this)">${tt("add")}</button></div><button class="wsb" onclick="openW('${p.id}')">${tt("w_btn")}</button></div></div>`}
 function pr(id){const p=PRODUCTS.find(x=>x.id===id);const v=p.sizes[$("#s-"+id).value];$("#p-"+id).innerHTML=v?`<span class="price">${fmt(v)}</span>`:`<span class="ask">${tt("ask")}</span>`}
 function save(){localStorage.setItem("mady2_cart",JSON.stringify(cart));$("#cc").textContent=cart.reduce((a,b)=>a+b.q,0)}
 function add(id,b){const s=$("#s-"+id).value,k=id+"|"+s,l=cart.find(x=>x.k===k);if(l)l.q++;else cart.push({k,id,s,q:1});save();b.textContent="✓";setTimeout(()=>b.textContent=tt("add"),700)}
 function chg(k,d){const l=cart.find(x=>x.k===k);l.q+=d;if(l.q<=0)cart=cart.filter(x=>x.k!==k);save();drawCart()}
 const val=l=>PRODUCTS.find(p=>p.id===l.id).sizes[l.s];
-function total(){let t=0,u=0;cart.forEach(l=>{const v=val(l);if(v)t+=v*l.q;else u++});return{t,u}}
+function total(){let t=0,u=0,n=0;cart.forEach(l=>{const v=val(l);if(v){t+=v*l.q;n++}else u++});return{t,u,n}}
 function drawCart(){
  $("#lines").innerHTML=cart.length?cart.map(l=>{const p=PRODUCTS.find(x=>x.id===l.id),v=val(l);return `<div class="line"><div><b>${pn(p)}</b><small>${sn(l.s)} · ${v?fmt(v):tt("ask")}</small></div><div class="qty"><button onclick="chg('${l.k}',1)">+</button><b>${l.q}</b><button onclick="chg('${l.k}',-1)">−</button></div></div>`}).join(""):`<div class="empty">${tt("empty")}</div>`;
- const {t,u}=total();$("#tot").innerHTML=cart.length?`<span>${tt("total")}</span><span>${fmt(t)}${u?tt("plus"):""}</span>`:"";
+ const {t,u,n}=total();$("#tot").className=cart.length?"tot2":"tot";$("#tot").innerHTML=cart.length?`<div class="pt"><span>${tt("t_priced")}</span><span>${n?fmt(t):tt("t_none")}</span></div>${u?`<div class="un"><span>${tt("t_unp")}</span><span>${u}</span></div>`:""}`:"";
  $("#form").style.display=$(".send").style.display=cart.length?"":"none"}
 function openCart(){drawCart();$("#sheet").classList.add("on")}
 function closeCart(){$("#sheet").classList.remove("on")}
 function sendWA(){
  if(!cart.length)return;
- const L=cart.map(l=>{const p=PRODUCTS.find(x=>x.id===l.id),v=val(l);return `• ${pn(p)} (${sn(l.s)}) × ${l.q}${v?" - "+fmt(v*l.q):""}`}).join("\n");
- const {t,u}=total();
- window.open(wa(`${tt("o_new")}\n${L}\n\n${tt("o_tot")}: ${fmt(t)}${u?tt("o_plus"):""}\n${tt("o_nm")}: ${$("#nm").value||"-"}\n${tt("o_ph")}: ${$("#ph").value||"-"}\n${tt("o_ad")}: ${$("#ad").value||"-"}\n${tt("o_nt")}: ${$("#nt").value||"-"}`),"_blank");
+ const line=l=>{const p=PRODUCTS.find(x=>x.id===l.id),v=val(l);return `\u2022 ${pn(p)} (${sn(l.s)}) \u00d7 ${l.q}${v?" - "+fmt(v*l.q):""}`};
+ const pr_=cart.filter(l=>val(l)),un=cart.filter(l=>!val(l));const {t}=total();
+ let m=`${tt("o_new")}\n`;
+ if(pr_.length)m+=`\n${tt("o_priced")}:\n${pr_.map(line).join("\n")}\n${tt("o_ptot")}: ${fmt(t)}\n`;
+ if(un.length)m+=`\n${tt("o_unp")}:\n${un.map(line).join("\n")}\n`;
+ m+=`\n${tt("o_nm")}: ${$("#nm").value||"-"}\n${tt("o_ph")}: ${$("#ph").value||"-"}\n${tt("o_ad")}: ${$("#ad").value||"-"}\n${tt("o_nt")}: ${$("#nt").value||"-"}`;
+ window.open(wa(m),"_blank");
 }
+const MINS=id=>PRODUCTS.find(x=>x.id===id).min||{};
+function openW(id){$("#wi").innerHTML=PRODUCTS.map(p=>`<option value="${p.id}">${pn(p)}</option>`).join("");$("#wi").value=id;wFill();$("#wsheet").classList.add("on")}
+function closeW(){$("#wsheet").classList.remove("on")}
+function wFill(){const p=PRODUCTS.find(x=>x.id===$("#wi").value);$("#ws").innerHTML=Object.keys(p.sizes).map(k=>`<option value="${k}">${sn(k)}</option>`).join("");wMin()}
+function wMin(){const m=MINS($("#wi").value)[$("#ws").value];$("#wmin").textContent=m?`${tt("w_min")} ${m} ${tt("w_cart")}`:"";$("#wq").min=m||1;if(m&&+$("#wq").value<m)$("#wq").value=m}
+function sendW(){const p=PRODUCTS.find(x=>x.id===$("#wi").value),sz=$("#ws").value,q=Math.max(1,parseInt($("#wq").value)||1),c=$("#wc").value.trim(),m=MINS(p.id)[sz];
+ if(m&&q<m){$("#wq").value=m;wMin();return}
+ window.open(wa(`${tt("w_hdr")}\n${tt("w_i")}: ${pn(p)}\n${tt("w_w")}: ${sn(sz)}\n${tt("w_q")}: ${q} ${tt("w_cart")}\n${tt("w_c")}: ${c||"-"}${m?`\n${tt("w_min")} ${m} ${tt("w_cart")}`:""}\n${tt("o_nm")}: ${$("#wn").value||"-"}\n${tt("o_ph")}: ${$("#wp").value||"-"}`),"_blank")}
 applyL();save();
 </script>
 <div id="inst"><span id="it">ثبّت التطبيق على موبايلك</span><span><button id="ib2">تثبيت</button><button class="x" id="ix">✕</button></span></div>
