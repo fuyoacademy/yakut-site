@@ -1,4 +1,4 @@
-const C='mady-v2-1';
+const C='mady-v2-2';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','../madyoglu/icon-192.png','../madyoglu/icon-512.png'])).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.indexOf('mady-v2-')===0&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.open(C).then(c=>c.match(e.request)).then(m=>m||caches.open(C).then(c=>c.match('./')))))});

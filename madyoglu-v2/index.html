@@ -122,9 +122,19 @@ footer .tel{color:var(--g);font-weight:600;text-decoration:none;unicode-bidi:iso
   <p class="note" data-i="w_note"></p>
  </div>
 </div>
+<div class="sheet" id="rsheet" onclick="if(event.target===this)closeR()">
+ <div class="panel">
+  <h3><span data-i="r_t"></span><button class="x" onclick="closeR()">✕</button></h3>
+  <div id="rlines"></div>
+  <div class="tot2" id="rsum"></div>
+  <button class="send" id="radd" onclick="addR()" data-i="r_add"></button>
+  <p class="note" data-i="r_note"></p>
+ </div>
+</div>
 <div class="sheet" id="sheet" onclick="if(event.target===this)closeCart()">
  <div class="panel">
   <h3><span data-i="cart"></span><button class="x" onclick="closeCart()">✕</button></h3>
+  <div id="rep" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="wsb" id="repb" onclick="openR(lastItems())" data-i="r_btn"></button><button class="wsb" onclick="copyR()" data-i="r_link"></button></div>
   <div id="lines"></div>
   <div class="tot" id="tot"></div>
   <div class="f" id="form">
@@ -140,7 +150,7 @@ footer .tel{color:var(--g);font-weight:600;text-decoration:none;unicode-bidi:iso
 
 <script>
 /* ===== إعدادات سهلة التعديل ===== */
-const VER="2.1.0";
+const VER="2.2.0";
 const STORE_AR="ماضي أوغلو للمواد الغذائية";
 const WHATSAPP="905519955645";
 /* sizes: الحجم: السعر بالليرة، null = السعر عند الطلب */
@@ -174,6 +184,9 @@ tr:{tag:"Mady Oğlu Gıda Ürünleri",h1:"Her hurmada lezzet,<br>sofranıza tatl
 Object.assign(L.ar,{w_btn:"اطلب سعر الجملة",w_t:"طلب سعر الجملة",w_item:"الصنف",w_wt:"وزن الكرتونة",w_qty:"الكمية (عدد الكراتين)",w_city:"المدينة",w_send:"أرسل طلب السعر عبر واتساب",w_note:"هذا طلب سعر فقط. لا يُرسل شيء تلقائياً: تفتح رسالة واتساب جاهزة وتضغط أنت إرسال.",w_min:"الحد الأدنى للجملة:",w_cart:"كرتونة",w_hdr:"طلب سعر جملة",w_i:"الصنف",w_w:"وزن الكرتونة",w_q:"الكمية",w_c:"المدينة",t_priced:"إجمالي الأصناف المسعّرة",t_unp:"أصناف تحتاج تسعير",t_none:"لا توجد أصناف مسعّرة",o_priced:"أصناف مسعّرة",o_unp:"أصناف تحتاج تسعير (بدون سعر معلن)",o_ptot:"إجمالي الأصناف المسعّرة فقط"});
 Object.assign(L.en,{w_btn:"Request wholesale price",w_t:"Wholesale price request",w_item:"Product",w_wt:"Carton weight",w_qty:"Quantity (cartons)",w_city:"City",w_send:"Send the price request on WhatsApp",w_note:"This is a price request only. Nothing is sent automatically: a ready WhatsApp message opens and you press send.",w_min:"Wholesale minimum:",w_cart:"carton(s)",w_hdr:"Wholesale price request",w_i:"Product",w_w:"Carton weight",w_q:"Quantity",w_c:"City",t_priced:"Total of priced items",t_unp:"Items that need pricing",t_none:"No priced items",o_priced:"Priced items",o_unp:"Items that need pricing (no listed price)",o_ptot:"Total of priced items only"});
 Object.assign(L.tr,{w_btn:"Toptan fiyat iste",w_t:"Toptan fiyat talebi",w_item:"Ürün",w_wt:"Koli ağırlığı",w_qty:"Miktar (koli sayısı)",w_city:"Şehir",w_send:"Fiyat talebini WhatsApp ile gönder",w_note:"Bu yalnızca bir fiyat talebidir. Otomatik gönderim yoktur: hazır bir WhatsApp mesajı açılır, gönder tuşuna siz basın.",w_min:"Toptan asgari miktar:",w_cart:"koli",w_hdr:"Toptan fiyat talebi",w_i:"Ürün",w_w:"Koli ağırlığı",w_q:"Miktar",w_c:"Şehir",t_priced:"Fiyatlı ürünlerin toplamı",t_unp:"Fiyatı sorulacak ürünler",t_none:"Fiyatlı ürün yok",o_priced:"Fiyatlı ürünler",o_unp:"Fiyatı teyit edilecek ürünler (liste fiyatı yok)",o_ptot:"Yalnızca fiyatlı ürünlerin toplamı"});
+Object.assign(L.ar,{r_btn:"كرّر طلبي السابق",r_link:"نسخ رابط كرّر الطلب",r_t:"مراجعة الطلب السابق",r_same:"السعر كما هو",r_chg:"السعر تغيّر",r_gone:"غير متوفر الآن. لن يُضاف ولن يُستبدل بصنف آخر.",r_sum_chg:"تغييرات تحتاج مراجعتك",r_sum_gone:"أصناف غير متوفرة",r_add:"أضف المتاح إلى السلة",r_none:"لا يوجد صنف متاح لإضافته",r_note:"لن تُجهَّز رسالة واتساب إلا بعد أن تراجع هذه القائمة وتضغط إضافة. الأسعار الحالية فقط هي المعتمدة.",r_copied:"تم نسخ الرابط",r_bad:"رابط الطلب غير صالح",r_ask:"السعر عند الطلب",r_x:"إغلاق"});
+Object.assign(L.en,{r_btn:"Repeat my last order",r_link:"Copy repeat-order link",r_t:"Review previous order",r_same:"Price unchanged",r_chg:"Price changed",r_gone:"Not available now. It will not be added and not replaced by another item.",r_sum_chg:"Changes to review",r_sum_gone:"Unavailable items",r_add:"Add available items to cart",r_none:"No available item to add",r_note:"The WhatsApp message is only prepared after you review this list and tap add. Only current prices apply.",r_copied:"Link copied",r_bad:"Invalid order link",r_ask:"Price on request",r_x:"Close"});
+Object.assign(L.tr,{r_btn:"Son siparişimi tekrarla",r_link:"Tekrar sipariş bağlantısını kopyala",r_t:"Önceki siparişi incele",r_same:"Fiyat aynı",r_chg:"Fiyat değişti",r_gone:"Şu an mevcut değil. Eklenmeyecek ve başka ürünle değiştirilmeyecek.",r_sum_chg:"İncelemeniz gereken değişiklikler",r_sum_gone:"Mevcut olmayan ürünler",r_add:"Mevcut ürünleri sepete ekle",r_none:"Eklenecek mevcut ürün yok",r_note:"WhatsApp mesajı yalnızca bu listeyi inceleyip ekle dediğinizde hazırlanır. Yalnızca güncel fiyatlar geçerlidir.",r_copied:"Bağlantı kopyalandı",r_bad:"Geçersiz sipariş bağlantısı",r_ask:"Fiyat sorunuz",r_x:"Kapat"});
 const CN={"التمور":{en:"Dates",tr:"Hurma"},"ملوخية السلطان":{en:"Sultan Molokhia",tr:"Sultan Molohiya"},"السمن":{en:"Ghee",tr:"Sade Yağ"},"العصائر":{en:"Juices",tr:"Meyve Suları"}};
 const PN={sukkari:{en:"Sukkari Muftal Dates",tr:"Sukkari Muftal Hurma"},safawi:{en:"Premium Safawi Dates",tr:"Premium Safavi Hurma"},ajwa:{en:"Premium Ajwa Dates",tr:"Premium Acve Hurması"},sagai:{en:"Sagai Rutab Dates",tr:"Sagai Rutab Hurma"},khudri:{en:"Khudri Dates",tr:"Hudri Hurma"},medjool:{en:"Madinah Medjool Dates",tr:"Medine Medjool Hurma"},mabroom:{en:"Mabroom Dates",tr:"Mebrum Hurma"},molo:{en:"Sultan Dried Molokhia",tr:"Sultan Kuru Molohiya"},ghee:{en:"Habiba Vegetable Ghee",tr:"Habiba Bitkisel Sade Yağ"},mango:{en:"Lanova Mango Juice",tr:"Lanova Mango Suyu"},guava:{en:"Lanova Guava Juice",tr:"Lanova Guava Suyu"},cocktail:{en:"Lanova Fruit Cocktail Juice",tr:"Lanova Meyve Kokteyli Suyu"}};
 const SZ={"3 كجم":{en:"3 kg",tr:"3 kg"},"حسب المتاح":{en:"As available",tr:"Mevcut duruma göre"},"عبوة":{en:"Bottle",tr:"Şişe"}};
@@ -224,6 +237,7 @@ function sendWA(){
  if(pr_.length)m+=`\n${tt("o_priced")}:\n${pr_.map(line).join("\n")}\n${tt("o_ptot")}: ${fmt(t)}\n`;
  if(un.length)m+=`\n${tt("o_unp")}:\n${un.map(line).join("\n")}\n`;
  m+=`\n${tt("o_nm")}: ${$("#nm").value||"-"}\n${tt("o_ph")}: ${$("#ph").value||"-"}\n${tt("o_ad")}: ${$("#ad").value||"-"}\n${tt("o_nt")}: ${$("#nt").value||"-"}`;
+ try{localStorage.setItem(LAST_K,JSON.stringify(snap()));showRep()}catch(e){}
  window.open(wa(m),"_blank");
 }
 const MINS=id=>PRODUCTS.find(x=>x.id===id).min||{};
@@ -234,7 +248,36 @@ function wMin(){const m=MINS($("#wi").value)[$("#ws").value];$("#wmin").textCont
 function sendW(){const p=PRODUCTS.find(x=>x.id===$("#wi").value),sz=$("#ws").value,q=Math.max(1,parseInt($("#wq").value)||1),c=$("#wc").value.trim(),m=MINS(p.id)[sz];
  if(m&&q<m){$("#wq").value=m;wMin();return}
  window.open(wa(`${tt("w_hdr")}\n${tt("w_i")}: ${pn(p)}\n${tt("w_w")}: ${sn(sz)}\n${tt("w_q")}: ${q} ${tt("w_cart")}\n${tt("w_c")}: ${c||"-"}${m?`\n${tt("w_min")} ${m} ${tt("w_cart")}`:""}\n${tt("o_nm")}: ${$("#wn").value||"-"}\n${tt("o_ph")}: ${$("#wp").value||"-"}`),"_blank")}
-applyL();save();
+
+/* ===== repeat wholesale order (v2.2.0) ===== */
+const LAST_K="mady2_last";
+const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+/* items: [id,size,qty,priceThen|null]; returns clean list or null */
+function cleanItems(x){if(!Array.isArray(x)||!x.length||x.length>30)return null;const o=[];for(const r of x){if(!Array.isArray(r)||typeof r[0]!=="string"||typeof r[1]!=="string")return null;const q=Math.floor(+r[2]);if(!(q>=1&&q<=999))return null;const p=r[3]===null?null:+r[3];if(p!==null&&!(p>=0&&p<1e7))return null;o.push([r[0],r[1],q,p])}return o}
+/* compare a previous order with the CURRENT catalog. Never substitutes: a missing item stays missing. */
+function evalItems(items,prods){return items.map(([id,s,q,prev])=>{const p=prods.find(x=>x.id===id);if(!p||p.out===true||!Object.prototype.hasOwnProperty.call(p.sizes,s))return{id,s,q,prev,now:null,p:p||null,st:"gone"};const now=p.sizes[s];return{id,s,q,prev,now,p,st:prev===now?"same":"chg"}})}
+const snap=()=>cart.map(l=>[l.id,l.s,l.q,val(l)]);
+function lastItems(){try{return cleanItems(JSON.parse(localStorage.getItem(LAST_K)))}catch(e){return null}}
+const repLink=items=>location.origin+location.pathname+"?r="+b64(items);
+const pf=v=>v===null?tt("r_ask"):fmt(v);
+let rview=[];
+function openR(items){if(!items){alert(tt("r_bad"));return}rview=evalItems(items,PRODUCTS);drawR();$("#rsheet").classList.add("on")}
+function closeR(){$("#rsheet").classList.remove("on");rview=[]}
+function drawR(){
+ $("#rlines").innerHTML=rview.map(r=>{const nm=r.p?pn(r.p):r.id,sz=r.p?sn(r.s):r.s;let tag;
+  if(r.st==="gone")tag=`<span class="ask" style="color:#b3261e">${tt("r_gone")}</span>`;
+  else if(r.st==="chg")tag=`<span style="color:#b26a00;font-weight:600">${tt("r_chg")}: <s>${pf(r.prev)}</s> → ${pf(r.now)}</span>`;
+  else tag=`<span class="ask">${tt("r_same")}: ${pf(r.now)}</span>`;
+  return `<div class="line" data-st="${r.st}"><div><b>${nm}</b><small>${sz} × ${r.q}</small><br>${tag}</div></div>`}).join("");
+ const c=rview.filter(r=>r.st==="chg").length,g=rview.filter(r=>r.st==="gone").length;
+ $("#rsum").innerHTML=(c?`<div class="pt"><span>${tt("r_sum_chg")}</span><span>${c}</span></div>`:"")+(g?`<div class="un"><span>${tt("r_sum_gone")}</span><span>${g}</span></div>`:"");
+ const n=rview.filter(r=>r.st!=="gone").length;$("#radd").disabled=!n;$("#radd").textContent=n?tt("r_add"):tt("r_none")}
+function addR(){rview.filter(r=>r.st!=="gone").forEach(r=>{const k=r.id+"|"+r.s,l=cart.find(x=>x.k===k);if(l)l.q+=r.q;else cart.push({k,id:r.id,s:r.s,q:r.q})});save();closeR();openCart()}
+function copyR(){const it=lastItems();if(!it)return;const u=repLink(it);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>alert(tt("r_copied")),()=>prompt(tt("r_link"),u))}
+function showRep(){$("#rep").style.display=lastItems()?"flex":"none"}
+applyL();save();showRep();
+(function(){const r=new URLSearchParams(location.search).get("r");if(r){let it=null;try{it=cleanItems(unb64(r))}catch(e){}openR(it)}})();
 </script>
 <div id="inst"><span id="it">ثبّت التطبيق على موبايلك</span><span><button id="ib2">تثبيت</button><button class="x" id="ix">✕</button></span></div>
 <script>
