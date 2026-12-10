@@ -79,6 +79,9 @@ footer .tel{color:var(--g);font-weight:600;text-decoration:none;unicode-bidi:iso
 #inst{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;background:var(--g);color:#fff;display:none;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;font-size:13px;z-index:35}
 #inst button{background:var(--y);border:0;color:var(--tx);border-radius:6px;padding:6px 14px;font-weight:600;margin-inline-start:6px}
 #inst button.x{background:none;color:#fff;padding:6px 8px}
+.card{position:relative}
+.card .fav{position:absolute;top:6px;inset-inline-end:6px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#bbb;font-size:16px;line-height:1;cursor:pointer;z-index:3;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.card .fav.on{color:#e0245e}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0d5233"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mady Oglu"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="../madyoglu/icon-192.png"><link rel="icon" href="../madyoglu/icon-192.png">
 
@@ -150,7 +153,7 @@ footer .tel{color:var(--g);font-weight:600;text-decoration:none;unicode-bidi:iso
 
 <script>
 /* ===== إعدادات سهلة التعديل ===== */
-const VER="2.2.0";
+const VER="2.3.0";
 const STORE_AR="ماضي أوغلو للمواد الغذائية";
 const WHATSAPP="905519955645";
 /* sizes: الحجم: السعر بالليرة، null = السعر عند الطلب */
@@ -174,6 +177,8 @@ const PRODUCTS=[
 /* ================================== */
 const $=s=>document.querySelector(s);
 let cat="الكل", cart=JSON.parse(localStorage.getItem("mady2_cart")||"[]");
+let favs=[];try{favs=JSON.parse(localStorage.getItem("mady2_favs")||"[]")}catch(e){favs=[]}
+let onlyFav=false;
 const fmt=n=>"₺"+n.toLocaleString("en-US");
 const wa=t=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t);
 
@@ -223,17 +228,18 @@ function applyL(){
  cats();render();drawCart();
 }
 function setL(l){lang=l;localStorage.setItem("mady2_lang",l);applyL()}
-function cats(){$("#cats").innerHTML=`<button class="${cat==="الكل"?"on":""}" onclick="cat='الكل';cats();render()">${tt("all")}</button>`+CATS.map(c=>`<button class="${c.k===cat?"on":""}" onclick="cat='${c.k}';cats();render()">${cn(c.k)}</button>`).join("")}
+function cats(){$("#cats").innerHTML=`<button class="${onlyFav?"on":""}" onclick="onlyFav=!onlyFav;cats();render()">♥ ${favs.length||""}</button>`+`<button class="${cat==="الكل"?"on":""}" onclick="cat='الكل';cats();render()">${tt("all")}</button>`+CATS.map(c=>`<button class="${c.k===cat?"on":""}" onclick="cat='${c.k}';cats();render()">${cn(c.k)}</button>`).join("")}
 function render(){
- const q=$("#q").value.trim();const items=findP(q,cat);
+ const q=$("#q").value.trim();const all=findP(q,cat);const items=onlyFav?all.filter(p=>favs.indexOf(p.id)>=0):all;
  const groups=[...new Set(items.map(p=>p.cat))];
  $("#list").innerHTML=items.length?groups.map(g=>`<h2>${cn(g)}<small>${items.filter(p=>p.cat===g).length} ${tt("items")}</small></h2><div class="grid">`+items.filter(p=>p.cat===g).map(card).join("")+`</div>`).join(""):`<div class="empty">${tt("none")}</div>`;
  PRODUCTS.forEach(p=>{if($("#s-"+p.id))pr(p.id)})
 }
 function card(p){const keys=Object.keys(p.sizes);
- return `<div class="card"><img src="${IM[p.img]}" alt="${pn(p)}"><div class="info"><b>${pn(p)}</b>
+ return `<div class="card"><button class="fav ${favs.indexOf(p.id)>=0?"on":""}" onclick="toggleFav('${p.id}',event)" aria-label="مفضلة">♥</button><img src="${IM[p.img]}" alt="${pn(p)}"><div class="info"><b>${pn(p)}</b>
  ${keys.length>1?`<select id="s-${p.id}" onchange="pr('${p.id}')">${keys.map(k=>`<option value="${k}">${sn(k)}</option>`).join("")}</select>`:`<small>${sn(keys[0])}</small><select id="s-${p.id}" style="display:none"><option value="${keys[0]}">${keys[0]}</option></select>`}
  <div class="row"><div id="p-${p.id}"></div><button class="add" onclick="add('${p.id}',this)">${tt("add")}</button></div><button class="wsb" onclick="openW('${p.id}')">${tt("w_btn")}</button></div></div>`}
+function toggleFav(id,ev){if(ev&&ev.stopPropagation)ev.stopPropagation();const i=favs.indexOf(id);if(i>=0)favs.splice(i,1);else favs.push(id);localStorage.setItem("mady2_favs",JSON.stringify(favs));cats();render()}
 function pr(id){const p=PRODUCTS.find(x=>x.id===id);const v=p.sizes[$("#s-"+id).value];$("#p-"+id).innerHTML=v?`<span class="price">${fmt(v)}</span>`:`<span class="ask">${tt("ask")}</span>`}
 function save(){localStorage.setItem("mady2_cart",JSON.stringify(cart));$("#cc").textContent=cart.reduce((a,b)=>a+b.q,0)}
 function add(id,b){const s=$("#s-"+id).value,k=id+"|"+s,l=cart.find(x=>x.k===k);if(l)l.q++;else cart.push({k,id,s,q:1});save();b.textContent="✓";setTimeout(()=>b.textContent=tt("add"),700)}
